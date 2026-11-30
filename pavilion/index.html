@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b32">
+  <title>Souya — The Jade Pavilion</title>
+  <link rel="stylesheet" href="./css/intro.css">
+</head>
+<body data-phase="peak">
+  <section id="intro" aria-label="Introduction">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="cloud cloud-a" aria-hidden="true"></div>
+    <div class="cloud cloud-b" aria-hidden="true"></div>
+    <div class="mountain" aria-hidden="true"></div>
+    <div class="valley" aria-hidden="true"></div>
+    <div class="pavilion" id="pavilion" aria-hidden="true"></div>
+    <div class="burst" aria-hidden="true">!</div>
+    <div class="character" id="character" aria-hidden="true"></div>
+
+    <p class="dialogue" id="dialogue" aria-live="polite"></p>
+    <button class="skip" id="skip" type="button">Skip intro</button>
+  </section>
+
+  <!-- Placeholder destination. Replace this with the real map later. -->
+  <main id="map-placeholder" hidden>
+    <h1>The map goes here</h1>
+  </main>
+
+  <script type="module" src="./js/intro.js"></script>
+</body>
+</html>

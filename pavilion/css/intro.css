@@ -1,0 +1,183 @@
+:root {
+  color-scheme: dark;
+  --dur-peak: 1200ms;
+  --dur-valley: 1500ms;
+  --dur-burst: 600ms;
+  --ink: #e4e1e8;
+  --jade: #5f9e99;
+  --sand: #d5c39b;
+  --night: #101b32;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--night);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, #172746 0%, #263b58 55%, #101b32 100%);
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 12%, rgba(213, 195, 155, 0.15), transparent 55%);
+}
+
+.cloud {
+  position: absolute;
+  width: 60vw;
+  height: 18vh;
+  border-radius: 50%;
+  background: rgba(228, 225, 232, 0.12);
+  filter: blur(24px);
+  opacity: 0.8;
+  transition: transform 2s ease, opacity 1s ease;
+}
+.cloud-a { top: 10%; left: -20%; }
+.cloud-b { top: 30%; right: -25%; }
+
+.mountain {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%) scale(1.6);
+  transform-origin: 50% 100%;
+  border-left: 40vw solid transparent;
+  border-right: 40vw solid transparent;
+  border-bottom: 45vh solid #1e2f4f;
+  transition: transform var(--dur-valley) ease;
+}
+
+.valley {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 30vh;
+  background: linear-gradient(180deg, #20354a, #1a2a3f);
+  opacity: 0;
+  transition: opacity var(--dur-valley) ease;
+}
+
+.pavilion {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 28vh;
+  width: clamp(5rem, 10vw, 9rem);
+  height: clamp(3rem, 6vh, 5rem);
+  transform: translateX(-50%) scale(0.2);
+  transform-origin: 50% 100%;
+  background: var(--jade);
+  border: 2px solid rgba(228, 225, 232, 0.45);
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 0 2rem rgba(95, 158, 153, 0.3);
+  opacity: 0;
+  transition: transform var(--dur-burst) ease, opacity var(--dur-valley) ease;
+}
+
+.burst {
+  position: absolute;
+  z-index: 3;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  color: var(--sand);
+  font-size: clamp(4rem, 10vw, 6rem);
+  font-weight: 900;
+  transition: transform 300ms cubic-bezier(.2, 1.6, .4, 1);
+}
+
+.character {
+  position: absolute;
+  z-index: 4;
+  bottom: 30vh;
+  left: calc(50% - 2.5rem);
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--sand);
+  box-shadow: 0 0 1rem rgba(213, 195, 155, 0.7);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.dialogue {
+  position: absolute;
+  z-index: 5;
+  right: 50%;
+  bottom: max(5vh, 1.5rem);
+  width: min(90vw, 32rem);
+  min-height: 3em;
+  margin: 0;
+  padding: 1rem;
+  transform: translateX(50%);
+  background: rgba(16, 27, 50, 0.88);
+  border: 1px solid var(--sand);
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+.skip {
+  position: absolute;
+  z-index: 6;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--sand);
+  border-radius: 999px;
+  background: rgba(16, 27, 50, 0.75);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.skip:hover, .skip:focus-visible { background: #263b58; }
+.skip:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
+
+/* Phase-driven visuals: JavaScript sets data-phase; CSS controls appearance. */
+body[data-phase="peak"] .cloud-a { transform: translateX(0); }
+body[data-phase="peak"] .cloud-b { transform: translateX(0); }
+body[data-phase="valley"] .cloud-a { transform: translate(12vw, 5vh); opacity: 0.5; }
+body[data-phase="valley"] .cloud-b { transform: translate(-10vw, -4vh); opacity: 0.4; }
+body[data-phase="valley"] .valley { opacity: 1; }
+body[data-phase="valley"] .mountain { transform: translateX(-50%) scale(0.6); }
+body[data-phase="valley"] .pavilion { opacity: 1; transform: translateX(-50%) scale(1); }
+body[data-phase="burst"] .cloud-a { transform: translate(20vw, -2vh); }
+body[data-phase="burst"] .cloud-b { transform: translate(-18vw, 3vh); }
+body[data-phase="burst"] .burst { transform: translate(-50%, -50%) scale(1); }
+body[data-phase="burst"] .pavilion { opacity: 1; transform: translateX(-50%) scale(1.4); }
+body[data-phase="wave"] .cloud-a { transform: translate(26vw, -4vh); opacity: 0.35; }
+body[data-phase="wave"] .cloud-b { transform: translate(-24vw, 2vh); opacity: 0.3; }
+body[data-phase="wave"] .character { opacity: 1; }
+body[data-phase="wave"] .pavilion { opacity: 1; transform: translateX(-50%) scale(1.4); }
+
+@media (max-width: 600px) {
+  .mountain {
+    border-left-width: 55vw;
+    border-right-width: 55vw;
+  }
+  .dialogue { bottom: 4vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
