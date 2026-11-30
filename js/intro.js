@@ -38,11 +38,6 @@ function finish() {
   finished = true;
   intro.hidden = true;
   mapPlaceholder.hidden = false;
-  try {
-    localStorage.setItem('pavilion-intro', '1');
-  } catch {
-    // Storage may be unavailable; the intro still completes for this visit.
-  }
 }
 
 async function playIntro() {
@@ -70,16 +65,10 @@ skipBtn.addEventListener('click', () => {
   finish();
 });
 
-// Skip the intro on return visits or when motion is reduced.
-let seen = false;
-try {
-  seen = localStorage.getItem('pavilion-intro') === '1';
-} catch {
-  // Continue with the intro if storage is unavailable.
-}
+// Play the intro on every visit. Reduced-motion users go straight to the map.
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (seen || reducedMotion) {
+if (reduced) {
   finish();
 } else {
   playIntro();
